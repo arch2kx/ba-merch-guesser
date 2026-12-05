@@ -54,7 +54,7 @@ entries are rate limited in the database.
    supabase link --project-ref <ref>
    supabase functions deploy leaderboard-submit
    supabase secrets set HCAPTCHA_SECRET=<secret> HCAPTCHA_SITEKEY=<sitekey> \
-     ALLOWED_ORIGINS=https://arch2kx.github.io
+     ALLOWED_ORIGINS=https://ba-amiami.a11n.net,http://ba-amiami.a11n.net
    ```
 5. Rebuild: `bun run build`.
 
