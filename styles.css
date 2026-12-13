@@ -219,6 +219,12 @@ button:hover {
   color: var(--color-wrong);
 }
 
+.score-form-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
 .score-captcha {
   margin-top: 0.75rem;
 }
