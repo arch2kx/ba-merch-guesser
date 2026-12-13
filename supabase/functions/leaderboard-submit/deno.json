@@ -1,0 +1,5 @@
+{
+  "imports": {
+    "obscenity": "npm:obscenity@0.4.6"
+  }
+}

@@ -1,3 +1,5 @@
+import { filterName } from './filter.ts';
+
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const HCAPTCHA_SECRET = Deno.env.get('HCAPTCHA_SECRET') ?? '';
@@ -6,6 +8,8 @@ const ALLOWED_ORIGINS = (Deno.env.get('ALLOWED_ORIGINS') ?? 'https://ba-amiami.a
   .split(',')
   .map(o => o.trim())
   .filter(o => o !== '');
+
+const BLOCKED_WORDS = (Deno.env.get('BLOCKED_WORDS') ?? '').split(',').map(w => w.trim());
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PASSTHROUGH_ERRORS = new Set([
@@ -73,6 +77,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
   if (!UUID_RE.test(session_id)) return json(400, { error: 'unknown_session' }, origin);
   if (name.length > 200) return json(400, { error: 'invalid_name' }, origin);
 
+  const cleanName = filterName(name, BLOCKED_WORDS);
+  if (cleanName === null) return json(400, { error: 'blocked_name' }, origin);
+
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? null;
   let captchaOk = false;
   try {
@@ -91,7 +98,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
         Authorization: `Bearer ${SERVICE_ROLE_KEY}`,
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ p_session_id: session_id, p_name: name }),
+      body: JSON.stringify({ p_session_id: session_id, p_name: cleanName }),
     });
   } catch {
     return json(502, { error: 'submit_failed' }, origin);

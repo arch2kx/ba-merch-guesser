@@ -298,6 +298,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   game_not_over: "Finish the game before saving your score.",
   score_too_low: "You need at least 1 point to join the leaderboard.",
   invalid_name: "Name must be 1–20 characters.",
+  blocked_name: "That name isn't allowed. Use letters, numbers, spaces or _.",
   no_items: "No items available.",
   round_not_started: "This round is out of sync. Press Play Again to start a new game.",
   rate_limited: "The leaderboard is busy. Try again in a minute.",
